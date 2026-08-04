@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests with coverage
+        run: pytest --cov=rx_forecast --cov-report=term
+      - name: Backtest smoke test (2 SKUs, fast models)
+        # The full 20-SKU backtest takes ~90s of pure fitting and its outputs
+        # are committed artifacts reviewed on PRs; CI only proves the pipeline
+        # runs end to end. Full runs happen locally via 'rx-forecast all'.
+        run: rx-forecast all --skus SKU-01 SKU-06 --models seasonal_naive ets
