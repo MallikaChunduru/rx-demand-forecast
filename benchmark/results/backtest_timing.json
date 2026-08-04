@@ -1,0 +1,40 @@
+{
+ "config": {
+  "horizon": 8,
+  "n_validation_folds": 5,
+  "fold_step": 8,
+  "min_train_weeks": 104,
+  "seasonal_period": 52,
+  "seed": 42
+ },
+ "timing": {
+  "totals": {
+   "wall_seconds": 92.15,
+   "n_records": 360,
+   "n_convergence_warnings": 25,
+   "n_nonconverged_fits": 25,
+   "n_fallbacks": 0,
+   "note": "wall_seconds is the sum of three sequential shards run back to back on the same machine (SKU-01..07, 08..14, 15..20)"
+  },
+  "per_model": {
+   "ets": {
+    "n_fits": 120,
+    "fit_seconds_p50": 0.3535,
+    "fit_seconds_p95": 0.7623,
+    "fit_seconds_total": 51.34
+   },
+   "sarima": {
+    "n_fits": 120,
+    "fit_seconds_p50": 0.295,
+    "fit_seconds_p95": 0.5291,
+    "fit_seconds_total": 39.34
+   },
+   "seasonal_naive": {
+    "n_fits": 120,
+    "fit_seconds_p50": 0.0003,
+    "fit_seconds_p95": 0.0006,
+    "fit_seconds_total": 0.05
+   }
+  }
+ }
+}
