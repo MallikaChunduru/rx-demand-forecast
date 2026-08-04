@@ -16,8 +16,10 @@ backtest:
 
 models:
   sarima:
-    order: [1, 0, 1]
-    seasonal_order: [0, 1, 1]
+    order: [1, 1, 1]           # ARIMA errors around the seasonal structure
+    seasonal_mode: "fourier"   # "fourier" (weekly, m=52) or "statespace" (small m)
+    fourier_order: 3           # harmonics used in fourier mode
+    seasonal_order: [0, 1, 1]  # used only in statespace mode
     maxiter: 100
   ets:
     trend: "add"

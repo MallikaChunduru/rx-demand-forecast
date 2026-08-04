@@ -65,3 +65,26 @@ def test_nan_in_train_raises(cls):
     y = _series([1.0, np.nan, 3.0, 4.0])
     with pytest.raises(ValueError):
         cls(seasonal_period=2).fit(y)
+
+
+def test_sarima_fourier_matches_seasonal_signal():
+    t = np.arange(160)
+    rng = np.random.default_rng(3)
+    y = _series(500 + 120 * np.sin(2 * np.pi * t / 52) + rng.normal(0, 10, 160))
+    model = SarimaModel(seasonal_period=52, seasonal_mode="fourier", fourier_order=3).fit(y)
+    fc = model.predict(8)
+    truth = 500 + 120 * np.sin(2 * np.pi * np.arange(160, 168) / 52)
+    assert np.mean(np.abs(fc - truth)) < 40
+
+
+def test_sarima_statespace_mode_still_available():
+    t = np.arange(72)
+    y = _series(200 + 40 * np.sin(2 * np.pi * t / 12))
+    model = SarimaModel(seasonal_period=12, seasonal_mode="statespace").fit(y)
+    fc = model.predict(4)
+    assert np.isfinite(fc).all()
+
+
+def test_sarima_rejects_unknown_seasonal_mode():
+    with pytest.raises(ValueError, match="seasonal_mode"):
+        SarimaModel(seasonal_mode="wavelet")

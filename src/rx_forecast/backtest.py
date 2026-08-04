@@ -102,6 +102,8 @@ def build_models(cfg: dict[str, Any], names: list[str] | None = None) -> dict[st
             seasonal_period=m,
             order=tuple(sarima_cfg["order"]),
             seasonal_order=tuple(sarima_cfg["seasonal_order"]),
+            seasonal_mode=sarima_cfg.get("seasonal_mode", "fourier"),
+            fourier_order=sarima_cfg.get("fourier_order", 3),
             maxiter=sarima_cfg["maxiter"],
         ),
     }
