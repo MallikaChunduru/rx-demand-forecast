@@ -1,0 +1,38 @@
+# All figures below are simulation assumptions. The dataset is synthetic and
+# labeled as such; no commercial or patient data is used anywhere.
+seed: 42
+
+data:
+  start_date: "2022-01-03"
+  n_weeks: 208
+  output_path: "data/sku_weekly_demand.csv"
+
+backtest:
+  horizon: 8                # forecast horizon in weeks
+  n_validation_folds: 5     # rolling-origin folds used for model selection
+  fold_step: 8              # weeks between consecutive fold origins
+  min_train_weeks: 104      # two full seasonal cycles minimum
+  seasonal_period: 52
+
+models:
+  sarima:
+    order: [1, 0, 1]
+    seasonal_order: [0, 1, 1]
+    maxiter: 100
+  ets:
+    trend: "add"
+    damped_trend: true
+    seasonal: "add"
+
+cost:
+  # Simulation assumptions, stated plainly: a generic unit cost and an annual
+  # holding rate typical of short-dated pharmaceutical stock.
+  target_fill_rate: 0.95
+  unit_cost_usd: 12.0
+  holding_rate_annual: 0.25
+
+report:
+  output_dir: "reports"
+
+benchmark:
+  output_dir: "benchmark/results"
