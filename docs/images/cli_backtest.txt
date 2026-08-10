@@ -1,0 +1,24 @@
+{"ts": "2026-08-10T21:44:53", "level": "INFO", "logger": "rx_forecast.data.generator", "event": "data_generated", "skus": 20, "weeks": 208, "rows": 4160, "seed": 42}
+{"ts": "2026-08-10T21:44:53", "level": "INFO", "logger": "rx_forecast.data.generator", "event": "data_written", "path": "/tmp/rx-readme-capture/data/sku_weekly_demand.csv"}
+{"ts": "2026-08-10T21:44:56", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-01", "segment": "chronic_stable", "folds": 6}
+{"ts": "2026-08-10T21:45:00", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-06", "segment": "flu_seasonal", "folds": 6}
+{"ts": "2026-08-10T21:45:08", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-10", "segment": "launch_ramp", "folds": 6}
+{"ts": "2026-08-10T21:45:14", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-13", "segment": "patent_cliff", "folds": 6}
+{"ts": "2026-08-10T21:45:18", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-16", "segment": "promo_spiky", "folds": 6}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.backtest", "event": "sku_backtested", "sku": "SKU-19", "segment": "supply_constrained", "folds": 6}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.backtest", "event": "backtest_done", "wall_seconds": 30.73, "n_records": 108, "n_convergence_warnings": 5, "n_nonconverged_fits": 5, "n_fallbacks": 0}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-01", "champion": "sarima", "val_mase": 0.57514}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-06", "champion": "sarima", "val_mase": 0.83646}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-10", "champion": "seasonal_naive", "val_mase": 0.07674}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-13", "champion": "sarima", "val_mase": 0.0911}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-16", "champion": "seasonal_naive", "val_mase": 0.67986}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.select", "event": "champion_selected", "sku": "SKU-19", "champion": "sarima", "val_mase": 0.65636}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.cost", "event": "service_level_done", "annual_holding_cost_champion_usd": 1956.13, "annual_holding_cost_baseline_usd": 3296.88, "annual_holding_cost_saved_usd": 1340.75, "saved_pct": 40.67, "mean_achieved_service_champion": 0.9583, "mean_achieved_service_baseline": 0.9792}
+{"ts": "2026-08-10T21:45:23", "level": "INFO", "logger": "rx_forecast.report", "event": "reports_written", "backtest_records": "/tmp/rx-readme-capture/reports/backtest_records.json", "champion_report_json": "/tmp/rx-readme-capture/reports/champion_report.json", "service_level": "/tmp/rx-readme-capture/reports/service_level.json", "champion_report_md": "/tmp/rx-readme-capture/reports/champion_report.md", "timing": "/tmp/rx-readme-capture/benchmark/results/backtest_timing.json"}
+dataset written: /tmp/rx-readme-capture/data/sku_weekly_demand.csv
+reports written:
+  backtest_records: /tmp/rx-readme-capture/reports/backtest_records.json
+  champion_report_json: /tmp/rx-readme-capture/reports/champion_report.json
+  service_level: /tmp/rx-readme-capture/reports/service_level.json
+  champion_report_md: /tmp/rx-readme-capture/reports/champion_report.md
+  timing: /tmp/rx-readme-capture/benchmark/results/backtest_timing.json
