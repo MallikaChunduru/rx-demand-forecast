@@ -10,15 +10,24 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Mallika Chunduru", email = "chundurumallika04@gmail.com" }]
+# Upper bounds are capped at the next major above the versions this repo was
+# built and tested against (numpy 2.2.6, pandas 2.3.3, statsmodels 0.14.6,
+# scipy 1.15.3, PyYAML 6.0.3). CI runners resolve from PyPI on every run, so an
+# uncapped floor lets an untested major land in a green-yesterday pipeline.
 dependencies = [
-    "numpy>=1.24",
-    "pandas>=2.0",
-    "statsmodels>=0.14",
-    "pyyaml>=6.0",
+    "numpy>=1.24,<3",
+    "pandas>=2.0,<3",
+    "statsmodels>=0.14,<1",
+    "scipy>=1.10,<2",
+    "pyyaml>=6.0,<7",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.4"]
+# tested at pytest 9.1.1, pytest-cov 7.1.0, ruff 0.16.2
+dev = ["pytest>=7.0,<10", "pytest-cov>=4.0,<8", "ruff>=0.4,<1"]
+# only needed to regenerate docs/images via scripts/make_readme_images.py
+# (tested at matplotlib 3.10.9, pillow 12.2.0)
+docs = ["matplotlib>=3.7,<4", "pillow>=10.0,<13"]
 
 [project.scripts]
 rx-forecast = "rx_forecast.cli:main"
