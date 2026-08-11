@@ -2,7 +2,7 @@
 
 **Per-SKU champion selection cut holdout forecast error (MASE) by 27.5% versus a seasonal-naive baseline across a 20-SKU synthetic pharma portfolio, and the baseline itself remained champion on 4 of the 20 SKUs.**
 
-![ci](https://github.com/mallika-chunduru/rx-demand-forecast/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/MallikaChunduru/rx-demand-forecast/actions/workflows/ci.yml/badge.svg)
 ![coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![holdout MASE](https://img.shields.io/badge/holdout_MASE_vs_baseline--27.5%25-informational)
@@ -70,7 +70,7 @@ Author-built: the simulation generator, metrics, rolling-origin harness, champio
 ## Quickstart
 
 ```bash
-git clone https://github.com/mallika-chunduru/rx-demand-forecast.git
+git clone https://github.com/MallikaChunduru/rx-demand-forecast.git
 cd rx-demand-forecast
 pip install -e ".[dev]"
 
